@@ -1,0 +1,10 @@
+# Compiled objects and executables
+*.o
+/mallocraft
+/input_probe
+/a.out
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db
