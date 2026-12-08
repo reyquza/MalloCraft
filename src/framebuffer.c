@@ -32,6 +32,7 @@ static int ansi_background(Color color)
     return 40 + (int)color;
 }
 
+// メモリを確保する
 int framebuffer_init(Framebuffer *framebuffer, int width, int height)
 {
     size_t cell_count;
@@ -56,6 +57,7 @@ int framebuffer_init(Framebuffer *framebuffer, int width, int height)
     return 0;
 }
 
+// メモリを解放する
 void framebuffer_destroy(Framebuffer *framebuffer)
 {
     if (framebuffer == NULL) {
@@ -68,6 +70,7 @@ void framebuffer_destroy(Framebuffer *framebuffer)
     framebuffer->height = 0;
 }
 
+// 全画面を初期化する
 void framebuffer_clear(Framebuffer *framebuffer, char character,
                        Color foreground, Color background)
 {
@@ -85,6 +88,7 @@ void framebuffer_clear(Framebuffer *framebuffer, char character,
     }
 }
 
+// 1マスに文字を配置する
 void framebuffer_put(Framebuffer *framebuffer, int x, int y, char character,
                      Color foreground, Color background)
 {
@@ -100,6 +104,7 @@ void framebuffer_put(Framebuffer *framebuffer, int x, int y, char character,
     framebuffer->cells[index].background = background;
 }
 
+// 長方形を描く
 void framebuffer_fill_rect(Framebuffer *framebuffer, int x, int y,
                            int width, int height, char character,
                            Color foreground, Color background)
@@ -119,6 +124,7 @@ void framebuffer_fill_rect(Framebuffer *framebuffer, int x, int y,
     }
 }
 
+// 文字列を描く
 void framebuffer_draw_text(Framebuffer *framebuffer, int x, int y,
                            const char *text, Color foreground, Color background)
 {
@@ -138,6 +144,7 @@ void framebuffer_draw_text(Framebuffer *framebuffer, int x, int y,
     }
 }
 
+// 実際に画面へ表示する
 void framebuffer_render(const Framebuffer *framebuffer)
 {
     int x;
